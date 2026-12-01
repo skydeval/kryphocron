@@ -335,6 +335,45 @@ mod tests {
         assert_eq!(PostContent::from_payload(&payload).unwrap(), content);
     }
 
+    /// Facets and embed travel through the payload unchanged: unknown keys,
+    /// unknown facet features and nested values at any depth come back
+    /// equal. The clear fields ignore what they don't recognise, except that
+    /// a blob anywhere in the embed is still kept.
+    #[test]
+    fn unknown_keys_pass_through_unchanged() {
+        let facets = json!([{
+            "index": {"byteStart": 0, "byteEnd": 5},
+            "features": [
+                {"$type": "com.example.richtext.facet#spoiler", "zLabel": "plot", "aReason": "end"},
+                {"$type": "app.bsky.richtext.facet#mention", "did": "did:plc:f", "zz": 1}
+            ]
+        }]);
+        let embed = json!({
+            "$type": "app.bsky.embed.images",
+            "zUnknown": {"nested": [3, "x", null, true, {"deep": {"k": "v"}}]},
+            "images": [{
+                "image": blob("bafyimg"),
+                "alt": "a",
+                "com.example.spoiler": {"warn": true, "label": "cw", "cover": blob("bafycover")},
+                "aspectRatio": {"width": 4, "height": 3}
+            }]
+        });
+        let content = PostContent {
+            text: "hi \u{0} \"q\" ✨".into(),
+            facets: Some(facets.clone()),
+            embed: Some(embed.clone()),
+        };
+        let back = PostContent::from_payload(&content.to_payload()).unwrap();
+        assert_eq!(back.facets.as_ref(), Some(&facets));
+        assert_eq!(back.embed.as_ref(), Some(&embed));
+        assert_eq!(back.text, content.text);
+
+        let f = back.clear_fields();
+        assert_eq!(f.mention_dids, ["did:plc:f"]);
+        assert_eq!(f.media_kinds, ["image"]);
+        assert_eq!(f.embed_blobs, [blob("bafyimg"), blob("bafycover")]);
+    }
+
     #[test]
     fn content_form_omits_absent_facets_and_embed() {
         let payload = PostContent {
