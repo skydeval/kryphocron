@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.5.0] — 2026-12-01
+
+### Changed
+
+- kryphocron-lexicons 0.3 → 0.4. The lexicons crate now ships its
+  generated code, so building kryphocron no longer needs
+  `proto-blue-codegen` on PATH. Its API is unchanged.
+- This is a minor bump because kryphocron re-exports kryphocron-lexicons
+  types (`Tier`, `Visibility`, `SemVer`, `Rkey` and others). Dependents
+  that name kryphocron-lexicons directly should move to 0.4 at the same
+  time.
+
 ## [0.4.7] — 2026-11-07
 
 ### Security

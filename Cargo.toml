@@ -1,6 +1,6 @@
 [package]
 name = "kryphocron"
-version = "0.4.7"
+version = "0.5.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MPL-2.0"
@@ -43,7 +43,7 @@ serde_json = "1"                    # JSON parsing on the §7.2 JWT verification
 ciborium = "~0.2"                   # canonical CBOR for the §4.8 capability-claim wire format
 blake3 = "~1.8"                     # keyed hash: session-id derivation + correlation (§4.4/§7.5)
 getrandom = "~0.2"                  # OS CSPRNG for session-key generation + handshake entropy (§7.5)
-kryphocron-lexicons = "0.3"         # §5 lexicons, codegen types, build-time tier registry
+kryphocron-lexicons = "0.4"         # lexicons, codegen types, build-time tier registry
 tokio = { version = "1", features = ["time"] }  # §4.6 timing-equalization sleep primitive
 
 # laquna deps (vendored encoder dependencies, rev 3 §3): chacha20, hkdf, sha2,
@@ -59,12 +59,12 @@ hex = "0.4"                         # rotation-mark slug parse/format (§3.4/§4
 [dev-dependencies]
 trybuild = "1"                                          # compile-fail assertions on sealed surfaces
 tokio = { version = "1", features = ["macros", "rt"] }  # async test runtime for §7.2 JWT tests
-kryphocron-lexicons = "0.3"                             # naming codegen record types in §5.4 tests
+kryphocron-lexicons = "0.4"                             # naming codegen record types in tests
 
 [build-dependencies]
 # §5.4 post-processing reads KRYPHOCRON_LEXICON_REGISTRY (NSID -> tier) to emit
 # the per-record HasNsid impls.
-kryphocron-lexicons = "0.3"
+kryphocron-lexicons = "0.4"
 
 [features]
 default = []

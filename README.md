@@ -132,7 +132,7 @@ Substituting a coordinated oracle restores correctness.
 
 ```toml
 [dependencies]
-kryphocron = "0.4"
+kryphocron = "0.5"
 ```
 
 A minimal substrate-side integration sketch:
