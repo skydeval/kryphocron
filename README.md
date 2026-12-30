@@ -225,19 +225,39 @@ Five organizing principles:
 
 ## Status
 
-0.3.0 ships the substrate's authority discipline end-to-end: tier-aware
-envelopes, sealed capability proofs, the `AuthContext` derivation surface, the
-audit pipeline with composite-rollback machinery, JWT-based inter-service auth
-with the three-message sync handshake, and the at-rest content-codec seam with
-the built-in `laquna` default. 390+ tests pin behavior across all four
-capability classes plus the timing-channel equalization surface; the crate
-forbids `unsafe` and denies `todo!()` / `unimplemented!()`.
+The current release is 0.5.0. It ships the substrate's authority discipline
+end-to-end: tier-aware envelopes, sealed capability proofs, the `AuthContext`
+derivation surface, the audit pipeline with composite-rollback machinery,
+JWT-based inter-service auth with the three-message sync handshake, and the
+at-rest content-codec seam with the built-in `laquna` default. 490+ tests pin
+behavior across all four capability classes plus the timing-channel
+equalization surface; the crate forbids `unsafe` and denies `todo!()` /
+`unimplemented!()`. The minimum supported Rust version is 1.88.
+
+Since 0.3.0:
+
+- **ATProto service auth.** `verify_jwt` verifies ES256K and ES256 tokens from
+  did:plc and did:web identities, exposes `lxm` and the `aud` fragment, and
+  can tie an `iss` fragment to a named signing key.
+- **Safer decoding.** Hosts can bound decoded size with
+  `laquna::Codec::with_max_decoded_len`, and out-of-range time values are
+  errors rather than panics.
+- **A fresh slug for every encode**, so re-creating a record at the same key
+  never reuses a keystream.
+- **Encoding outside a deployment.** `post_content` holds the shared
+  `postPrivate` payload rules, `laquna::encode_standalone` needs no rotation
+  oracle or async runtime, and `wasm/` in the repository builds an encode-only
+  browser package.
+- **A simpler build.** `kryphocron-lexicons` 0.4 ships its generated code, so
+  building kryphocron no longer needs `proto-blue-codegen`.
+
+[CHANGELOG.md](CHANGELOG.md) has the details.
 
 Audiences: ATProto-adjacent operators evaluating whether the substrate's design
 fits their threat model; downstream integrators (PDS, AppView, Graph
 substrates) consuming kryphocron as a dependency; and adversarial reviewers
 stress-testing the threat-model commitments. Wire-format and audit-event shapes
-are committed within 0.3.x; consumer-facing API ergonomics may still evolve.
+are committed within 0.5.x; consumer-facing API ergonomics may still evolve.
 
 ### Known limitations
 
@@ -272,7 +292,7 @@ standalone predicate). Moderation-class reborrow miss is silent at the audit
 layer (no fitting variant yet); a future release adds it.
 
 Wire-format-touching changes are reserved for a future minor cycle or the v1.0
-cycle. v0.3.x patches are non-breaking only.
+cycle. v0.5.x patches are non-breaking only.
 
 ### Closed-namespace lexicon registry
 
